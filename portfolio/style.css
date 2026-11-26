@@ -902,7 +902,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .contact {
   padding: 7rem 2rem;
   position: relative; overflow: hidden;
-  max-width: 1200px; margin: 0 auto;
 }
 .contact-drops { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .drop { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .2; }
