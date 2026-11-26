@@ -8,18 +8,14 @@
   /* ── Loader ─────────────────────────────────────────────── */
   const loader = document.getElementById('loader');
   window.addEventListener('load', () => {
-    setTimeout(() => loader.classList.add('gone'), 600);
+    if (loader) loader.classList.add('gone');
   });
 
-  /* ── Header: scroll shadow + active nav ─────────────────── */
-  const header = document.getElementById('top');
+  /* ── Active nav + progress bar ───────────────────────────── */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav a');
 
   function onScroll() {
-    // shadow
-    header.classList.toggle('scrolled', window.scrollY > 40);
-
     // active nav link
     let current = '';
     sections.forEach(sec => {
@@ -30,7 +26,8 @@
     });
 
     // progress bar
-    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? window.scrollY / maxScroll : 0;
     const pf = document.getElementById('pf');
     if (pf) pf.style.strokeDashoffset = 1 - pct;
     const prog = document.getElementById('prog');
@@ -191,7 +188,7 @@
           const x = (e.clientX - rect.left) / rect.width  - .5;
           const y = (e.clientY - rect.top)  / rect.height - .5;
           card.style.transition = 'transform .15s ease-out, box-shadow .35s cubic-bezier(.16,1,.3,1)';
-          card.style.transform = `translateY(-8px) rotateX(${-y * maxRotate}deg) rotateY(${x * maxRotate}deg)`;
+          card.style.transform = `perspective(900px) translateY(-8px) rotateX(${-y * maxRotate}deg) rotateY(${x * maxRotate}deg)`;
           ticking = false;
         });
         ticking = true;
