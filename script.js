@@ -15,23 +15,29 @@
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav a');
 
+  let scrollTicking = false;
   function onScroll() {
-    // active nav link
-    let current = '';
-    sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-    });
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-    });
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      // active nav link
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
 
-    // progress bar
-    const maxScroll = document.body.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-    const pf = document.getElementById('pf');
-    if (pf) pf.style.strokeDashoffset = 1 - pct;
-    const prog = document.getElementById('prog');
-    if (prog) prog.classList.toggle('show', window.scrollY > 400);
+      // progress bar
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      const pf = document.getElementById('pf');
+      if (pf) pf.style.strokeDashoffset = 1 - pct;
+      const prog = document.getElementById('prog');
+      if (prog) prog.classList.toggle('show', window.scrollY > 400);
+      scrollTicking = false;
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -136,8 +142,10 @@
             const typing = botBody.querySelector('.typing');
             if (typing) typing.remove();
             const div = document.createElement('div');
-            div.className = `msg bot-msg`;
-            div.innerHTML = `<span>${msg.text}</span>`;
+            div.className = 'msg bot-msg';
+            const span = document.createElement('span');
+            span.textContent = msg.text;
+            div.appendChild(span);
             div.style.opacity = '0';
             div.style.transform = 'translateY(8px) scale(0.96)';
             div.style.transition = 'opacity .35s cubic-bezier(.16,1,.3,1), transform .35s cubic-bezier(.16,1,.3,1)';
@@ -151,8 +159,10 @@
           delay += 600;
           setTimeout(() => {
             const div = document.createElement('div');
-            div.className = `msg user-msg`;
-            div.innerHTML = `<span>${msg.text}</span>`;
+            div.className = 'msg user-msg';
+            const span = document.createElement('span');
+            span.textContent = msg.text;
+            div.appendChild(span);
             div.style.opacity = '0';
             div.style.transform = 'translateY(8px) scale(0.96)';
             div.style.transition = 'opacity .35s cubic-bezier(.16,1,.3,1), transform .35s cubic-bezier(.16,1,.3,1)';
@@ -201,7 +211,7 @@
   }
 
   document.querySelectorAll('.skill-card').forEach(card => applyTilt(card, 6));
-  document.querySelectorAll('.proj-card:not(.featured)').forEach(card => applyTilt(card, 5));
+  document.querySelectorAll('.proj-card:not(.featured), .contact-fast-card').forEach(card => applyTilt(card, 5));
 
   /* ── Marquee: pause on hover ─────────────────────────────── */
   const mqt = document.querySelector('.mq-t');
@@ -260,33 +270,6 @@
     });
   }, { passive: true });
 
-  /* ── 3D Card Tilt on Hover ───────────────────────────────── */
-  const tiltCards = document.querySelectorAll('.proj-card, .contact-fast-card');
-  tiltCards.forEach(card => {
-    let cardBounds;
-
-    card.addEventListener('mouseenter', () => {
-      cardBounds = card.getBoundingClientRect();
-    });
-
-    card.addEventListener('mousemove', (e) => {
-      if (!cardBounds) cardBounds = card.getBoundingClientRect();
-      const x = e.clientX - cardBounds.left;
-      const y = e.clientY - cardBounds.top;
-      const centerX = cardBounds.width / 2;
-      const centerY = cardBounds.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -5;
-      const rotateY = ((x - centerX) / centerX) * 5;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      cardBounds = null;
-    });
-  });
-
   /* ── Smooth Number Counter on Scroll ─────────────────────── */
   const counterElements = document.querySelectorAll('[data-counter]');
   if ('IntersectionObserver' in window && counterElements.length > 0) {
@@ -327,3 +310,57 @@
   }
 
 })();
+
+// Copy Email button handler
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', () => {
+    const email = copyEmailBtn.dataset.email;
+    if (!email) return;
+    navigator.clipboard.writeText(email).then(() => {
+      copyEmailBtn.textContent = 'Copied!';
+      copyEmailBtn.classList.add('copied');
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy Email';
+        copyEmailBtn.classList.remove('copied');
+      }, 2000);
+    });
+  });
+}
+
+// Contact form -> FormSubmit (saeedahmad.csg@gmail.com)
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('cfSubmitBtn');
+    const status = document.getElementById('cfStatus');
+    const formData = new FormData(contactForm);
+    formData.append('_subject', 'New Portfolio Inquiry');
+
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Sending...';
+    status.textContent = '';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/saeedahmad.csg@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      if (res.ok) {
+        status.textContent = 'Message sent! I will get back to you soon.';
+        status.style.color = '#16a34a';
+        contactForm.reset();
+      } else {
+        throw new Error('Request failed');
+      }
+    } catch {
+      status.textContent = 'Could not send right now. Please email saeedahmad.csg@gmail.com directly.';
+      status.style.color = '#dc2626';
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Send Message';
+    }
+  });
+}
