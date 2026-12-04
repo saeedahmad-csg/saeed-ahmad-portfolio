@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 
@@ -78,18 +78,22 @@
           </a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="bot-card">
+      <div class="hero-art">
+        <div class="bot-card" data-chat-instance="hero">
           <div class="bot-header">
             <span class="bot-dot green"></span>
             <span class="bot-title">AI Assistant · Online</span>
           </div>
-          <div class="bot-body">
-            <div class="msg bot-msg"><span>Hi! I qualify your leads 24/7. What's your budget?</span></div>
-            <div class="msg user-msg"><span>Around $500–$2000/month</span></div>
-            <div class="msg bot-msg typing"><span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+          <div class="bot-body" data-chat-messages role="log" aria-live="polite"></div>
+          <div class="chat-chips" data-chat-chips>
+            <button type="button" class="chat-chip" data-prompt="What services do you offer?">Services</button>
+            <button type="button" class="chat-chip" data-prompt="How much does a chatbot cost?">Pricing</button>
+            <button type="button" class="chat-chip" data-prompt="How long does delivery take?">Timeline</button>
           </div>
-          <div class="bot-tag">Powered by AI Agents · RAG · LangChain</div>
+          <form class="chat-input-row" data-chat-form>
+            <input type="text" data-chat-input placeholder="Ask about services, pricing, or timelines..." maxlength="500" autocomplete="off" aria-label="Ask AI Assistant" />
+            <button type="submit" class="chat-send" aria-label="Send message">→</button>
+          </form>
         </div>
       </div>
     </section>
@@ -253,6 +257,88 @@
                 <span class="p-dot green"></span>
                 <span class="p-title">CRM Auto-Handoff</span>
                 <span class="p-val">Deal stage updated</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="proj-card" data-reveal>
+          <div class="proj-content">
+            <span class="proj-tag">Next.js · TypeScript · Gemini AI · Google Sheets</span>
+            <h3>AI-Powered E-commerce Support Agent</h3>
+            <p>An intelligent customer support assistant for online stores. Instead of giving generic replies, it checks your live product catalog, order status, and store policies to answer questions and handle refund requests automatically.</p>
+            <ul class="proj-highlights">
+              <li>Checks live product prices, stock, and customer orders</li>
+              <li>Reads your store's policy documents to give accurate answers</li>
+              <li>Checks if an order qualifies for a refund and sends it for admin approval</li>
+              <li>Sends automatic refund confirmation emails and logs every chat</li>
+            </ul>
+            <div class="proj-links">
+              <a class="btn red" href="https://epic-store-x2.vercel.app/" target="_blank" rel="noopener">
+                <span>Live Demo</span><i>→</i>
+              </a>
+            </div>
+          </div>
+          <div class="proj-visual-mini" aria-hidden="true">
+            <div class="pipeline-preview">
+              <div class="pipe-node active">
+                <span class="p-dot"></span>
+                <span class="p-title">Customer Asks</span>
+                <span class="p-val">Order or refund question</span>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-node active">
+                <span class="p-dot blue"></span>
+                <span class="p-title">AI Checks Records</span>
+                <span class="p-val">Orders &amp; store policies</span>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-node">
+                <span class="p-dot green"></span>
+                <span class="p-title">Instant Resolution</span>
+                <span class="p-val">Approval &amp; email sent</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="proj-card" data-reveal>
+          <div class="proj-content">
+            <span class="proj-tag">Next.js · React · TypeScript · Gemini AI</span>
+            <h3>Cheesy Crust Pizza AI — Support Chatbot</h3>
+            <p>A friendly AI assistant built for a pizza business to answer customer questions, share accurate menu prices and delivery times, and guide customers through placing an order—without going off-topic.</p>
+            <ul class="proj-highlights">
+              <li>Knows the full menu, exact prices, and delivery times</li>
+              <li>Stays strictly on-topic and follows your business rules</li>
+              <li>Friendly, brand-matched tone for a smooth customer experience</li>
+              <li>Reliable 24/7 replies so you never miss a hungry customer</li>
+            </ul>
+            <div class="proj-links">
+              <a class="btn red" href="https://pizza-ai-xi.vercel.app/" target="_blank" rel="noopener">
+                <span>Live Demo</span><i>→</i>
+              </a>
+            </div>
+          </div>
+          <div class="proj-visual-mini" aria-hidden="true">
+            <div class="pipeline-preview">
+              <div class="pipe-node active">
+                <span class="p-dot"></span>
+                <span class="p-title">Customer Asks</span>
+                <span class="p-val">Menu or delivery time</span>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-node active">
+                <span class="p-dot blue"></span>
+                <span class="p-title">Business Rules</span>
+                <span class="p-val">Stays on-brand &amp; accurate</span>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-node">
+                <span class="p-dot green"></span>
+                <span class="p-title">Helpful Reply</span>
+                <span class="p-val">Exact price &amp; ETA</span>
               </div>
             </div>
           </div>
@@ -433,12 +519,20 @@
     </div>
   </footer>
 
+  <!-- Floating AI Chat Button (scrolls to hero AI) -->
+  <div class="chat-widget" id="chatWidget">
+    <button type="button" class="chat-fab" id="chatFab" aria-label="Scroll to AI FAQ Assistant">
+      <span class="chat-fab-dot"></span>
+      <span>Ask AI</span>
+    </button>
+  </div>
+
   <!-- Progress / back-to-top -->
   <button class="prog" id="prog" aria-label="Back to top">
     <svg viewBox="0 0 44 44"><circle class="pb" cx="22" cy="22" r="18"/><circle class="pf" id="pf" cx="22" cy="22" r="18" pathLength="1"/></svg>
     <span>↑</span>
   </button>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

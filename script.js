@@ -91,103 +91,6 @@
     setTimeout(() => w.classList.add('in'), 500 + i * 150);
   });
 
-  /* ── Animated typing bot messages ───────────────────────── */
-  (function botAnimation() {
-    const conversations = [
-      [
-        { type: 'bot',  text: 'Hi! I\'m an AI System. What do you need automated?' },
-        { type: 'user', text: 'Lead qualification & follow-ups' },
-        { type: 'bot',  text: 'On it! I\'ll build an agent pipeline for that. 🚀' },
-      ],
-      [
-        { type: 'bot',  text: 'Do you need a WhatsApp agent or a web AI system?' },
-        { type: 'user', text: 'Both, with CRM sync' },
-        { type: 'bot',  text: 'Perfect — multi-agent setup with full CRM integration!' },
-      ],
-      [
-        { type: 'bot',  text: 'How many leads do you receive per month?' },
-        { type: 'user', text: 'About 200–300' },
-        { type: 'bot',  text: 'I can automate 100% of that. Let\'s build your AI System!' },
-      ],
-      [
-        { type: 'bot',  text: 'Want an AI agent that searches, reasons & acts?' },
-        { type: 'user', text: 'Yes — fully autonomous!' },
-        { type: 'bot',  text: 'Let\'s deploy a LangChain agent with tool-calling. ⚡' },
-      ],
-    ];
-
-    const botBody = document.querySelector('.bot-body');
-    if (!botBody) return;
-
-    let convIdx = 0;
-
-    function renderConversation(conv) {
-      botBody.innerHTML = '';
-      let delay = 0;
-
-      conv.forEach((msg, i) => {
-        const isLast = i === conv.length - 1;
-
-        // show typing indicator before bot messages
-        if (msg.type === 'bot') {
-          delay += 300;
-          setTimeout(() => {
-            const typing = document.createElement('div');
-            typing.className = 'msg bot-msg typing';
-            typing.innerHTML = '<span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
-            botBody.appendChild(typing);
-          }, delay);
-          delay += 900;
-          setTimeout(() => {
-            const typing = botBody.querySelector('.typing');
-            if (typing) typing.remove();
-            const div = document.createElement('div');
-            div.className = 'msg bot-msg';
-            const span = document.createElement('span');
-            span.textContent = msg.text;
-            div.appendChild(span);
-            div.style.opacity = '0';
-            div.style.transform = 'translateY(8px) scale(0.96)';
-            div.style.transition = 'opacity .35s cubic-bezier(.16,1,.3,1), transform .35s cubic-bezier(.16,1,.3,1)';
-            botBody.appendChild(div);
-            requestAnimationFrame(() => {
-              div.style.opacity = '1';
-              div.style.transform = 'translateY(0) scale(1)';
-            });
-          }, delay);
-        } else {
-          delay += 600;
-          setTimeout(() => {
-            const div = document.createElement('div');
-            div.className = 'msg user-msg';
-            const span = document.createElement('span');
-            span.textContent = msg.text;
-            div.appendChild(span);
-            div.style.opacity = '0';
-            div.style.transform = 'translateY(8px) scale(0.96)';
-            div.style.transition = 'opacity .35s cubic-bezier(.16,1,.3,1), transform .35s cubic-bezier(.16,1,.3,1)';
-            botBody.appendChild(div);
-            requestAnimationFrame(() => {
-              div.style.opacity = '1';
-              div.style.transform = 'translateY(0) scale(1)';
-            });
-          }, delay);
-        }
-
-        if (isLast) {
-          delay += 2600;
-          setTimeout(() => {
-            convIdx = (convIdx + 1) % conversations.length;
-            renderConversation(conversations[convIdx]);
-          }, delay);
-        }
-      });
-    }
-
-    // start after loader fades
-    setTimeout(() => renderConversation(conversations[0]), 1200);
-  })();
-
   /* ── Tilt with smooth interpolation ──────────────────────── */
   function applyTilt(card, maxRotate) {
     let ticking = false;
@@ -364,3 +267,150 @@ if (contactForm) {
     }
   });
 }
+
+
+/* ─── PORTFOLIO RAG FAQ CHATBOT ─────────────────────────────── */
+(function initPortfolioChat() {
+  const instances = document.querySelectorAll('[data-chat-instance]');
+  if (!instances.length) return;
+
+  const chatFab = document.getElementById('chatFab');
+  const chatDrawer = document.getElementById('chatDrawer');
+  const chatClose = document.getElementById('chatClose');
+
+  const state = {
+    isLoading: false,
+    messages: [
+      {
+        role: 'assistant',
+        text: "Hi! I'm Saeed's AI assistant. Ask me anything about services, pricing, timelines, or how we can automate your business."
+      }
+    ]
+  };
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatBotText(text) {
+    let html = escapeHtml(text).replace(/\n/g, '<br>');
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(
+      /(\+?92\s?344\s?8725255)/g,
+      '<a href="https://wa.me/923448725255" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+    html = html.replace(
+      /\b(Contact form)\b/gi,
+      '<a href="#contact">$1</a>'
+    );
+    return html;
+  }
+
+  function renderAll() {
+    instances.forEach((inst) => {
+      const box = inst.querySelector('[data-chat-messages]');
+      const input = inst.querySelector('[data-chat-input]');
+      const sendBtn = inst.querySelector('.chat-send');
+      if (!box) return;
+
+      const msgHtml = state.messages
+        .map((m) => {
+          const cls = m.role === 'user' ? 'msg user-msg' : 'msg bot-msg';
+          const content = m.role === 'user' ? escapeHtml(m.text) : formatBotText(m.text);
+          return `<div class="${cls}"><span>${content}</span></div>`;
+        })
+        .join('');
+
+      const typingHtml = state.isLoading
+        ? '<div class="msg bot-msg typing"><span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>'
+        : '';
+
+      box.innerHTML = msgHtml + typingHtml;
+      box.scrollTop = box.scrollHeight;
+
+      if (input) input.disabled = state.isLoading;
+      if (sendBtn) sendBtn.disabled = state.isLoading;
+    });
+  }
+
+  async function sendMessage(rawText) {
+    const text = rawText.trim();
+    if (!text || state.isLoading) return;
+
+    const history = state.messages.slice(-6);
+    state.messages.push({ role: 'user', text });
+    state.isLoading = true;
+    renderAll();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.reply) {
+        throw new Error(data.error || 'Chat request failed');
+      }
+
+      state.messages.push({ role: 'assistant', text: data.reply });
+    } catch (err) {
+      state.messages.push({
+        role: 'assistant',
+        text: "I couldn't reach the live AI server right now. Please message Saeed directly on WhatsApp (+92 344 8725255) or use the Contact form below."
+      });
+    } finally {
+      state.isLoading = false;
+      renderAll();
+    }
+  }
+
+  instances.forEach((inst) => {
+    const form = inst.querySelector('[data-chat-form]');
+    const input = inst.querySelector('[data-chat-input]');
+    const chips = inst.querySelectorAll('.chat-chip');
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        sendMessage(val);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const prompt = chip.getAttribute('data-prompt') || chip.textContent;
+        sendMessage(prompt);
+      });
+    });
+  });
+
+  if (chatFab) {
+    chatFab.addEventListener('click', () => {
+      const heroChat = document.querySelector('[data-chat-instance="hero"]');
+      if (heroChat) {
+        heroChat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const heroInput = heroChat.querySelector('[data-chat-input]');
+        setTimeout(() => heroInput && heroInput.focus(), 450);
+      }
+    });
+  }
+
+  const chatWidget = document.getElementById('chatWidget');
+  function syncFloatingVisibility() {
+    if (!chatWidget) return;
+    chatWidget.classList.toggle('show', window.scrollY > 420);
+  }
+  window.addEventListener('scroll', syncFloatingVisibility, { passive: true });
+  syncFloatingVisibility();
+
+  renderAll();
+})();

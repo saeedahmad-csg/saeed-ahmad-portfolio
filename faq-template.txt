@@ -1,0 +1,37 @@
+# Saeed Ahmad — Portfolio FAQ Knowledge Base
+# Copy and paste this into your Google Doc and edit anytime!
+# Keep clear section headings so the AI retrieves accurate answers.
+
+[ABOUT SAEED]
+Saeed Ahmad is an AI Systems, Chatbot, and Automation Engineer based in Pakistan, working with clients worldwide. He builds 24/7 AI chatbots, RAG knowledge assistants, and CRM lead-qualification automations that help businesses reply faster and convert more leads.
+
+[SERVICES OFFERED]
+1. AI Chatbots (Website, WhatsApp, Support): 24/7 assistants trained on your business documents, menus, catalogs, and FAQs.
+2. RAG Knowledge Assistants: Chatbots connected to your Google Docs, Sheets, PDFs, or product catalogs for accurate, zero-hallucination answers.
+3. CRM & Lead Automation: Automated lead capture, qualification, follow-up sequences, and CRM syncing (GoHighLevel, Make.com, WhatsApp Business API).
+
+[PRICING & PACKAGES]
+Pricing depends on the scope and integrations required:
+- Starter FAQ / Website Chatbot: Starting from $300–$500
+- Custom RAG Assistant (Google Docs/Sheets/PDFs + tool calls): Starting from $600–$1,200
+- Full AI Lead & CRM Automation Pipeline: Custom quote based on workflow complexity
+Free 15-minute discovery call or 60-second demo walkthrough available before you commit.
+
+[DELIVERY TIMELINE]
+- Simple website FAQ chatbot: 3–5 business days
+- Custom RAG chatbot with live data (Google Sheets / Docs / Email): 1–2 weeks
+- Full multi-step CRM & WhatsApp automation: 2–3 weeks
+
+[HOW WE WORK / PROCESS]
+1. Quick chat or discovery call to understand your business bottleneck.
+2. Clear scope, fixed timeline, and transparent quote.
+3. Build & test with real business questions and guardrails.
+4. Launch on your website or WhatsApp, plus handover and support.
+
+[REVISIONS & SUPPORT]
+Every project includes testing, prompt/guardrail tuning, and post-launch support so your assistant stays reliable with real customers.
+
+[CONTACT DETAILS]
+- WhatsApp: +92 344 8725255
+- Email: saeedahmad.csg@gmail.com
+- Portfolio Contact Form: Available at the bottom of the page (#contact)
